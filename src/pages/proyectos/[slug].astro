@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Ficha from '../../components/Ficha.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const todos = await getCollection('proyectos');
+  return todos.map(p => ({ params: { slug: p.data.slug }, props: { p, todos } }));
+}
+const { p, todos } = Astro.props;
+const { Content } = await render(p);
+const otros = p.data.relacionados.map((s: string) => todos.find((t: any) => t.data.slug === s)).filter(Boolean);
+---
+<Base titulo={p.data.titulo} descripcion={p.data.resumen} imagen={p.data.portada || undefined}>
+  <Ficha p={p} Contenido={Content} otros={otros} />
+</Base>

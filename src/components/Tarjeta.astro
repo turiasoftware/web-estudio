@@ -1,0 +1,28 @@
+---
+import { TIPOS, media } from '../lib/util';
+const { p, grande = false, base = '/proyectos/' } = Astro.props;
+const d = p.data;
+const tiene3d = d.orbitas.length > 0;
+const premiado = d.premios.some((x: string) => /Mención|Accésit|premio,|1\.er/i.test(x));
+---
+<a class:list={['tarj', { grande }]} href={`${base}${d.slug}/`} data-tipo={d.tipo} data-3d={tiene3d ? '1' : undefined}>
+  <div class="ph">{d.portada ? <img src={grande ? d.portada : media(d.portada)} alt={d.portada_alt} loading="lazy" /> : <span class="sin">Sin foto todavía</span>}</div>
+  <div class="meta">
+    <p class="tp">{TIPOS[d.tipo]}{tiene3d ? ', con modelo 3D' : ''}{premiado ? ', premiado' : ''}</p>
+    <h3>{d.titulo}</h3>
+    <p class="lab">{d.lugar}{d.anios ? `, ${d.anios}` : ''}</p>
+  </div>
+</a>
+<style>
+.tarj{display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.ph{aspect-ratio:4/3;overflow:hidden;background:var(--alt);display:grid;place-items:center;border-radius:var(--r)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tarj:hover img{transform:scale(1.03)}
+.sin{font-size:13px;color:var(--mut)}
+.meta{padding:10px 4px 0}
+.meta h3{margin:0 0 4px}
+.meta p{margin:0}
+.meta .tp{font-size:12px;line-height:1.25;font-weight:600;color:#b64400;margin-bottom:2px}
+.tarj[hidden]{display:none}
+@media(min-width:900px){.grande{grid-column:span 2;grid-row:span 2}.grande .ph{aspect-ratio:auto;flex:1}.grande h3{font-size:28px}}
+</style>

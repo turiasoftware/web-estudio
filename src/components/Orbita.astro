@@ -1,0 +1,85 @@
+---
+import O from '../data/orbitas.json';
+interface Props { n: keyof typeof O; titulo?: string; sub?: string }
+const { n, titulo, sub } = Astro.props;
+const o = O[n];
+const pie = o.caps ? [o.caps[0][1], o.caps[0][2]] : [titulo ?? o.pie[0], sub ?? o.pie[1]];
+---
+<section class="orb" style={`height:${Math.max(240, Math.round(o.vh * 0.55))}vh;--ar:${o.w}/${o.h};--arn:${(o.w / o.h).toFixed(4)}`} data-n={o.n} data-cols={o.cols} data-w={o.w} data-h={o.h} data-caps={o.caps ? JSON.stringify(o.caps) : undefined}>
+  <div class="fijo">
+    <canvas width={o.w} height={o.h} role="img" aria-label={o.aria}></canvas>
+    <div class="hojas" hidden>{o.hojas.map((h: string) => <img data-src={h} alt="" />)}</div>
+    <div class="pie"><b>{pie[0]}</b><span>{pie[1]}</span></div>
+    <div class="barra" aria-hidden="true"><i></i></div>
+    <p class="carga lab" aria-live="polite"></p>
+  </div>
+</section>
+<style>
+.orb{position:relative;background:var(--alt)}
+.fijo{position:sticky;top:52px;height:calc(100svh - 52px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:10px 0 18px;overflow:hidden}
+canvas{display:block;aspect-ratio:var(--ar);width:min(100vw - 32px, (100svh - 52px - 120px) * var(--arn));height:auto;background:#f5f3f1}
+.pie{text-align:center;padding:0 16px;min-height:44px}
+.pie b{font-weight:600;display:block;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.pie span{font-size:14px;color:var(--mut)}
+.barra{width:120px;height:2px;border-radius:2px;background:#d2d2d7;flex:none;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--ink)}
+.carga{position:absolute;top:14px;left:0;right:0;text-align:center;margin:0}
+@media(max-width:700px){canvas{width:100vw}.fijo{gap:10px}}
+</style>
+<script>
+const secs = [...document.querySelectorAll<HTMLElement>('.orb:not([data-ok])')];
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const items = secs.map(sec => {
+  sec.dataset.ok = '1';
+  const N = +sec.dataset.n!, C = +sec.dataset.cols!, P = C * C, W = +sec.dataset.w!, H = +sec.dataset.h!;
+  const cv = sec.querySelector('canvas')!, cx = cv.getContext('2d')!;
+  const barra = sec.querySelector<HTMLElement>('.barra i')!;
+  const carga = sec.querySelector<HTMLElement>('.carga')!;
+  const hojas = [...sec.querySelectorAll<HTMLImageElement>('.hojas img')];
+  const listas = new Array(hojas.length).fill(false);
+  const caps = sec.dataset.caps ? JSON.parse(sec.dataset.caps) : null;
+  const pb = sec.querySelector('.pie b')!, ps = sec.querySelector('.pie span')!;
+  let pedido = false, ult = -1, cap = -1, hechas = 0;
+  const pinta = (i: number) => {
+    let k = i; while (k > 0 && !listas[Math.floor(k / P)]) k--;
+    const h = Math.floor(k / P); if (!listas[h]) return;
+    const j = k % P;
+    cx.drawImage(hojas[h], (j % C) * W, Math.floor(j / C) * H, W, H, 0, 0, W, H);
+  };
+  const pide = () => {
+    if (pedido) return; pedido = true;
+    carga.textContent = 'Cargando el modelo…';
+    const sig = (h: number) => {
+      if (h >= hojas.length) return;
+      const im = hojas[h];
+      im.onload = () => { im.decode?.().catch(() => {}).finally(() => { listas[h] = true; hechas++;
+        carga.textContent = hechas < hojas.length ? `Cargando el modelo… ${Math.round(hechas / hojas.length * 100)} %` : '';
+        pinta(Math.max(ult, 0)); }); sig(h + 1); };
+      im.onerror = () => { carga.textContent = 'No se ha podido cargar el modelo.'; };
+      im.src = im.dataset.src!;
+    };
+    sig(0);
+  };
+  return { sec, N, barra, pinta, pide, get ult() { return ult; }, set ult(v: number) { ult = v; }, pie: (i: number) => {
+    if (!caps) return; let c = 0; for (let k = 0; k < caps.length; k++) if (i >= caps[k][0]) c = k;
+    if (c !== cap) { cap = c; pb.textContent = caps[c][1]; ps.textContent = caps[c][2]; }
+  } };
+});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) items.find(o => o.sec === e.target)?.pide(); }), { rootMargin: '600px 0px' });
+items.forEach(o => io.observe(o.sec));
+let pend = false;
+const alScroll = () => {
+  pend = false;
+  for (const o of items) {
+    const r = o.sec.getBoundingClientRect(); const tot = r.height - innerHeight;
+    if (r.bottom < -200 || r.top > innerHeight + 200) continue;
+    const p = Math.min(1, Math.max(0, -r.top / (tot || 1)));
+    const i = quieto ? 0 : Math.round(p * (o.N - 1));
+    o.barra.style.width = (p * 100) + '%';
+    if (i !== o.ult) { o.ult = i; o.pinta(i); o.pie(i); }
+  }
+};
+addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(alScroll); } }, { passive: true });
+addEventListener('resize', alScroll);
+alScroll();
+</script>

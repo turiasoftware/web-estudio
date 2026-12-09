@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import cee from '../../frag/cee.html?raw';
+const html = cee.replace('<h2>Certificado de eficiencia energética</h2>', '<h1>Certificados energéticos</h1>')
+  .replace('<section class="band" id="certificado">', '<section class="band" id="certificado" style="border-top:0">');
+---
+<Base titulo="Certificados energéticos" descripcion="Certificados de eficiencia energética con precio cerrado al momento: venta o alquiler, deducción en el IRPF y ayudas a la rehabilitación. Teruel, Valencia, Castellón y norte de Alicante.">
+  <Fragment set:html={html} />
+  <script is:inline src="/js/cee.js"></script>
+</Base>

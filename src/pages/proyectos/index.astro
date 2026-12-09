@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import Tarjeta from '../../components/Tarjeta.astro';
+import { getCollection } from 'astro:content';
+import { ordenar, TIPOS } from '../../lib/util';
+const todos = ordenar(await getCollection('proyectos'));
+const completos = todos.filter(p => !p.data.breve);
+const breves = [...todos.filter(p => p.data.breve)].sort((a, b) => b.data.anio - a.data.anio);
+const cuenta = (t: string) => todos.filter(p => p.data.tipo === t).length;
+const tipos = Object.keys(TIPOS).filter(cuenta);
+---
+<Base titulo="Proyectos" descripcion="Proyectos de Joaquín Andrés Arquitectos: restauración de iglesias, torres y edificios protegidos, equipamientos, vivienda y levantamientos 3D en Teruel y Valencia.">
+<style>
+.cab{display:grid;gap:18px;margin-bottom:26px}
+.grid{display:grid;gap:clamp(40px,4.5vw,56px) 18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+h2{margin:48px 0 8px}
+</style>
+<section class="band">
+  <div class="in">
+    <div class="cab">
+      <h1>Proyectos</h1>
+      <p class="lead">Selección de proyectos del estudio desde 1984.</p>
+      <div class="chips" role="group" aria-label="Filtrar por tipo">
+        <button class="chip" data-f="todo" aria-pressed="true">Todos ({todos.length})</button>
+        {tipos.map(t => <button class="chip" data-f={t} aria-pressed="false">{TIPOS[t]} ({cuenta(t)})</button>)}
+        <button class="chip" data-f="3d" aria-pressed="false">Con modelo 3D ({todos.filter(p => p.data.orbitas.length).length})</button>
+      </div>
+    </div>
+    <div class="grid lista">{completos.map(p => <Tarjeta p={p} />)}</div>
+    <h2 id="otros">Otros trabajos</h2>
+    <p class="lab">Fichas breves, a la espera de completar textos y fotos.</p>
+    <div class="grid lista" style="margin-top:18px">{breves.map(p => <Tarjeta p={p} />)}</div>
+    <p class="vacio lab" hidden>No hay proyectos de este tipo en la selección.</p>
+  </div>
+</section>
+<script>
+{
+  const cards = [...document.querySelectorAll<HTMLElement>('.lista .tarj')];
+  const vacio = document.querySelector<HTMLElement>('.vacio')!;
+  const aplica = (f: string) => {
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String((c as HTMLElement).dataset.f === f)));
+    let n = 0;
+    cards.forEach(c => { const ok = f === 'todo' || c.dataset.tipo === f || (f === '3d' && !!c.dataset['3d']); c.hidden = !ok; if (ok) n++; });
+    vacio.hidden = n > 0;
+  };
+  document.querySelectorAll<HTMLButtonElement>('.chip').forEach(b => b.addEventListener('click', () => {
+    aplica(b.dataset.f!);
+    try { history.replaceState(null, '', '#' + b.dataset.f); } catch {}
+  }));
+  const h = location.hash.slice(1);
+  if (h && h !== 'todo' && document.querySelector(`.chip[data-f="${CSS.escape(h)}"]`)) aplica(h);
+}
+</script>
+</Base>

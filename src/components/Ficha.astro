@@ -1,0 +1,131 @@
+---
+import Orbita from './Orbita.astro';
+import { TIPOS, media } from '../lib/util';
+const { p, Contenido, otros = [], volver = ['/proyectos/', 'Todos los proyectos'] } = Astro.props;
+const d = p.data;
+const [hero, ...resto] = d.fotos;
+const tieneTexto = !d.breve;
+const filas: [string, string][] = [
+  ['Lugar', d.lugar], ['Años', d.anios || String(d.anio)], ['Tipo', TIPOS[d.tipo]],
+  ...(d.fase ? [['Fase', d.fase] as [string, string]] : []),
+  ...(d.convocante ? [['Convocante', d.convocante] as [string, string]] : []),
+  ...(d.resultado ? [['Resultado', d.resultado.charAt(0).toUpperCase() + d.resultado.slice(1)] as [string, string]] : []),
+  ...(d.proteccion ? [['Protección', d.proteccion] as [string, string]] : []),
+  ...(d.promotor ? [['Promotor', d.promotor] as [string, string]] : []),
+  ...(d.autores.length ? [['Arquitectos', d.autores.join(', ')] as [string, string]] : []),
+  ...(d.colaboradores.length ? [['Colaboración', d.colaboradores.join(', ')] as [string, string]] : []),
+  ...d.datos,
+  ...(d.premios.length ? [['Premios', d.premios.join(' · ')] as [string, string]] : []),
+];
+const ORB: Record<string, [string, string]> = {
+  camarillas: ['El modelo', 'Estado en 2023.'],
+  camarillas_seccion: ['Sección longitudinal', 'Del modelo a la nube de puntos y a la sección A-A\'.'],
+  camarillas_alzado: ['Alzado principal', 'La nube se aplana sobre la fachada; después, el dibujo, la ortofoto y las marcas de los sillares.'],
+  cantavieja: ['El modelo', 'Exterior.'],
+  cantavieja_seccion: ['Sección por el acceso', 'La cubierta se desvanece; interior y exterior se aplanan sobre el corte.'],
+  cantavieja_planta: ['Planta', 'La nube se corta a un metro del suelo y se dibuja la planta.'],
+  godos: ['Antes y después', 'Modelo de 2020 y torre restaurada.'],
+};
+---
+<style>
+.fcab{display:grid;justify-items:center;gap:16px;text-align:center;padding:clamp(48px,7vw,96px) max(4vw,20px) 0}
+.fcab h1{max-width:16ch}
+.fcab .lead{margin:0;max-width:40ch;color:var(--mut)}
+.hero{margin:clamp(36px,5vw,64px) auto 0;max-width:1440px;padding:0 14px}
+.hero img{width:100%;max-height:82vh;object-fit:cover;border-radius:var(--rt)}
+.hero figcaption{text-align:center;font-size:12px}
+.miga{font-size:14px;color:var(--mut);margin:0}.miga a{color:var(--blue);text-decoration:none}.miga a:hover{text-decoration:underline}
+.dat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:22px 32px;margin:0;padding:clamp(24px,3vw,40px);background:var(--alt);border-radius:var(--rt)}
+.dat div{font-size:15px;line-height:1.4}.dat dt{font-size:12px;font-weight:600;color:var(--mut);margin-bottom:4px}.dat dd{margin:0}
+.cuerpo{display:grid;gap:clamp(24px,4vw,56px);margin-top:clamp(28px,4vw,48px)}
+@media(min-width:960px){.cuerpo.con{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.cuerpo.con .txt{position:sticky;top:90px}}
+.txt :global(p){max-width:64ch}
+.gal{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.gal.una{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.gal.una{grid-template-columns:minmax(0,1fr)}}
+.gal figure{margin:0}
+.gal button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--alt);border-radius:var(--r)}
+figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:18px;max-width:1100px}
+.pl figure{background:#fff;padding:16px;border:1px solid var(--line);border-radius:var(--r);margin:0;display:flex;flex-direction:column}
+.pl button{padding:0;border:0;background:none;cursor:zoom-in;flex:1;display:grid;place-items:center}
+.pl img{width:100%;height:auto;max-height:62vh;object-fit:contain}
+.pl figcaption{color:#6b6b6b}
+.navb{display:flex;gap:8px;margin:12px 0 0}
+.navb{justify-content:flex-end}.navb button{font:inherit;min-height:44px;min-width:44px;border:0;background:var(--alt);color:var(--ink);border-radius:50%;cursor:pointer}
+h2.sec{margin:clamp(40px,5vw,72px) 0 6px}
+.orbcab{max-width:62ch;margin:clamp(40px,5vw,64px) auto 0;text-align:center;padding:0 16px}
+.orbcab p{color:var(--mut)}
+.rel{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+dialog::backdrop{background:#000}
+dialog img{width:100%;height:calc(100% - 64px);object-fit:contain}
+dialog .bar{display:flex;align-items:center;gap:12px;padding:10px 16px;color:#eee;font-size:14px;height:64px}
+dialog .bar p{margin:0;flex:1}
+dialog button{font:inherit;min-height:44px;min-width:44px;border:1px solid #555;background:transparent;color:#eee;border-radius:var(--r);cursor:pointer}
+</style>
+<header class="fcab">
+  <p class="miga"><a href={volver[0]}>{volver[1]}</a>, {TIPOS[d.tipo].toLowerCase()}</p>
+  <h1>{d.titulo}</h1>
+  <p class="lead">{d.resumen}</p>
+</header>
+{hero && <figure class="hero"><img src={hero.src} alt={hero.alt} width={hero.w} height={hero.h} fetchpriority="high" /><figcaption>{hero.pie}</figcaption></figure>}
+<section class="band" style={hero ? 'padding-top:clamp(40px,5vw,64px)' : 'padding-bottom:0'}>
+  <div class="in">
+    <dl class="dat">{filas.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    <div class:list={['cuerpo', { con: tieneTexto && resto.length > 0 }]}>
+      {tieneTexto && <div class="txt"><Contenido />{d.credito && <p class="lab">{d.credito}</p>}</div>}
+      {resto.length > 0 && <div class:list={['gal', { una: tieneTexto }]}>
+        {resto.map((f: any) => <figure><button type="button" data-full={f.src} data-pie={f.pie} aria-label={`Ampliar: ${f.alt}`}><img src={media(f.src)} alt={f.alt} loading="lazy" /></button><figcaption>{f.pie}</figcaption></figure>)}
+      </div>}
+    </div>
+    {!tieneTexto && <p class="lab" style="margin-top:20px">Ficha breve: falta el texto y, en algunos casos, fotos con más resolución.</p>}
+  </div>
+</section>
+{d.orbitas.length > 0 && <div class="alt" style="padding-bottom:40px">
+  {d.orbitas.map((o: string) => <><div class="orbcab"><h2>{ORB[o]?.[0]}</h2><p>{ORB[o]?.[1]}</p></div><Orbita n={o as any} /></>)}
+</div>}
+{d.planos.length > 0 && <section class="band" style="padding-top:clamp(28px,4vw,48px)">
+  <div class="in">
+    <h2 style="margin-bottom:6px">Planos</h2>
+    <p class="lab" style="margin:0 0 20px">Toca un plano para ampliarlo.</p>
+    <div class="pl" tabindex="0" aria-label="Planos">
+      {d.planos.map((f: any) => <figure><button type="button" data-full={f.src} data-pie={f.pie} aria-label={`Ampliar: ${f.alt}`}><img src={f.src} alt={f.alt} loading="lazy" width={f.w} height={f.h} /></button><figcaption>{f.pie}</figcaption></figure>)}
+    </div>
+  </div>
+</section>}
+{(otros.length > 0) && <section class="band alt">
+  <div class="in">
+    <h2 style="font-size:28px">Relacionados</h2>
+    <div class="rel">{otros.map((o: any) => <a class="chip" href={`/proyectos/${o.data.slug}/`}>{o.data.titulo}</a>)}</div>
+  </div>
+</section>}
+<dialog id="lb" aria-label="Imagen ampliada">
+  <img alt="" />
+  <div class="bar"><p></p><button type="button" class="lprev" aria-label="Anterior">←</button><button type="button" class="lnext" aria-label="Siguiente">→</button><button type="button" class="lcer">Cerrar</button></div>
+</dialog>
+<script>
+{
+  const lb = document.getElementById('lb') as HTMLDialogElement;
+  const im = lb.querySelector('img')!, pt = lb.querySelector('.bar p')!;
+  const bts = [...document.querySelectorAll<HTMLButtonElement>('button[data-full]')];
+  let k = 0;
+  const ver = (i: number) => {
+    k = (i + bts.length) % bts.length; const b = bts[k];
+    im.src = b.dataset.full!; im.alt = b.querySelector('img')!.alt; pt.textContent = b.dataset.pie || '';
+  };
+  bts.forEach((b, i) => b.addEventListener('click', () => { ver(i); lb.showModal(); }));
+  lb.querySelector('.lprev')!.addEventListener('click', () => ver(k - 1));
+  lb.querySelector('.lnext')!.addEventListener('click', () => ver(k + 1));
+  lb.querySelector('.lcer')!.addEventListener('click', () => lb.close());
+  lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') ver(k + 1); if (e.key === 'ArrowLeft') ver(k - 1); });
+  const pl = document.querySelector<HTMLElement>('.pl');
+  if (pl) {
+    const paso = (d: number) => pl.scrollBy({ left: d * pl.clientWidth * .85, behavior: 'smooth' });
+    document.querySelector('.pprev')?.addEventListener('click', () => paso(-1));
+    document.querySelector('.pnext')?.addEventListener('click', () => paso(1));
+    pl.addEventListener('keydown', e => { if (e.key === 'ArrowRight') paso(1); if (e.key === 'ArrowLeft') paso(-1); });
+  }
+}
+</script>

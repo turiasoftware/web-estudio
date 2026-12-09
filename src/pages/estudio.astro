@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { TRAYECTORIA, PREMIOS, COLABORADORES } from '../data/estudio';
+---
+<Base titulo="Estudio" descripcion="Joaquín Andrés Arquitectos: estudio de arquitectura y urbanismo desde 1984, entre Valencia y Teruel. Joaquín Andrés Rubio y Lorenzo Andrés Iniesta.">
+<style>
+.per{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));margin:clamp(40px,5vw,64px) 0 10px;text-align:left}
+.per>div{background:var(--alt);border-radius:var(--rt);padding:clamp(28px,4vw,48px)}
+.per h2{font-size:clamp(26px,2.6vw,34px);margin-bottom:6px}
+.tl{list-style:none;margin:20px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.tl b{font-weight:600;font-variant-numeric:tabular-nums}
+.dos{display:grid;gap:56px;margin-top:clamp(56px,7vw,96px);text-align:left}
+.col{list-style:none;margin:clamp(28px,4vw,40px) 0 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));text-align:left}
+.col li{background:var(--alt);border-radius:var(--r);padding:20px 22px;font-size:17px;font-weight:600;letter-spacing:-.02em}
+.col span{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-top:2px}
+.don{border-radius:var(--rt);padding:clamp(36px,5vw,72px) clamp(24px,4vw,56px);margin:clamp(40px,5vw,64px) 0 0}
+.don p{max-width:46ch;margin-left:auto;margin-right:auto}
+@media(min-width:900px){.dos{grid-template-columns:1.3fr 1fr}}
+</style>
+<section class="band cen">
+  <div class="in">
+    <h1>Estudio</h1>
+    <p class="lead" style="margin-top:20px">Arquitectura y urbanismo desde 1984, sobre todo en edificios antiguos y pueblos pequeños: restauración de iglesias, torres y edificios protegidos, planeamiento y asistencia a ayuntamientos, y proyectos de edificación.</p>
+    <div class="per">
+      <div><h2>Joaquín Andrés Rubio</h2><p class="lab">Arquitecto, fundador del estudio</p><p>Titulado por la Escuela de Arquitectura de Valencia en 1983. Patrimonio, urbanismo y planeamiento municipal. Redactó con su equipo el Plan Director de la Catedral de Teruel (1999) y ha dirigido desde entonces sus obras de restauración.</p></div>
+      <div><h2>Lorenzo Andrés Iniesta</h2><p class="lab">Arquitecto</p><p>Arquitecto por la Universitat Politècnica de València (UPV) y máster en conservación del patrimonio arquitectónico por la UPV.</p></div>
+    </div>
+    <div style="margin-top:clamp(56px,7vw,96px)">
+      <h2>Colaboradores</h2>
+      <p class="lead" style="margin:16px auto 0">Profesionales con los que trabajamos habitualmente.</p>
+      <ul class="col">{COLABORADORES.map(([n, o]) => <li>{n}{o && <span>{o}</span>}</li>)}</ul>
+    </div>
+    <div class="don osc">
+      <h2>Dónde estamos</h2>
+      <p class="lead" style="margin-top:20px">El estudio nació en Teruel en 1984 y allí sigue la oficina. Hoy trabajamos entre Valencia y Teruel, con encargos en Aragón y en la Comunitat Valenciana.</p>
+      <p class="lab" style="margin-top:24px">C/ El Salvador, 3, 44001 Teruel. <a href="tel:+34978617910">978 61 79 10</a> (también <a href="https://wa.me/34978617910" target="_blank" rel="noopener">WhatsApp</a>). <a href="mailto:valencia@joaquinandresarquitectos.es">valencia@joaquinandresarquitectos.es</a> · <a href="mailto:teruel@joaquinandresarquitectos.es">teruel@joaquinandresarquitectos.es</a></p>
+    </div>
+    <div class="dos">
+      <div><h2>Trayectoria</h2><ol class="tl">{TRAYECTORIA.map(([a, t]) => <li><b>{a}</b><span>{t}</span></li>)}</ol></div>
+      <div><h2>Premios</h2><ol class="tl">{PREMIOS.map(([a, t, o, h]) => <li><b>{a}</b><span>{t}<br><a href={h} class="lab">{o}</a></span></li>)}</ol><p style="margin-top:18px"><a class="lnk" href="/concursos/">Concursos y premios</a></p></div>
+    </div>
+  </div>
+</section>
+</Base>

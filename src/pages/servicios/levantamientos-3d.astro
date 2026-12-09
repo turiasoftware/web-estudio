@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+import Orbita from '../../components/Orbita.astro';
+const pasos: [string, string][] = [
+  ['Encargo', 'Qué hay que entregar, con qué precisión y en qué formato: 1–2 cm por píxel en edificios.'],
+  ['Exterior', 'Fotogrametría de cubiertas, fachadas, torres y terreno.'],
+  ['Puntos de apoyo', 'Medidos con GNSS: dan la escala, la georreferencia y el control del error.'],
+  ['Interior', 'Escáner láser en interiores, porches, aleros y bóvedas, con puntos comunes con el exterior.'],
+  ['Procesado', 'Fotos y escaneos alineados juntos: nube densa, malla y textura, con revisión del error en los puntos de control.'],
+  ['Productos', 'Ortofoto, modelo digital, nube de puntos, modelo 3D y ortoimágenes de fachadas y faldones.'],
+  ['Planos', 'Plantas, alzados, secciones y axonometrías, cara por cara.'],
+  ['Daños', 'Mapeado de lesiones sobre las ortoimágenes, con mediciones por tipo de lesión y por actuación.'],
+  ['Entrega', 'Planos y documentación del estado actual.'],
+];
+---
+<Base titulo="Levantamientos 3D y fotogrametría" descripcion="Levantamientos 3D de edificios, también para otros estudios: nube de puntos, ortofotos y planos de estado actual. Ejemplos en Camarillas, Cantavieja y Godos.">
+<style>
+.est{display:grid;gap:40px}
+@media(min-width:960px){.est{grid-template-columns:1fr 1fr;align-items:start}}
+.ent{list-style:none;margin:0;padding:0}
+.ent li{padding:16px 0;border-top:1px solid #424245;color:#a1a1a6}
+.ent b{display:block;color:#f5f5f7;font-weight:600;margin-bottom:3px}
+.pasos{counter-reset:p;list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));text-align:left}
+.pasos li{counter-increment:p;padding:26px 26px 28px;background:#fff;border-radius:var(--r)}
+.pasos li::before{content:counter(p);display:block;font-size:40px;font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--line);margin-bottom:14px}
+.pasos b{display:block;font-weight:600;font-size:19px;letter-spacing:-.02em;margin-bottom:6px}
+.pasos p{margin:0;color:var(--mut);font-size:15px}
+.oc{max-width:40ch;margin:0 auto;text-align:center;padding:clamp(64px,8vw,112px) 16px 0}
+.oc p{color:var(--mut);font-size:clamp(17px,1.6vw,21px);letter-spacing:-.02em;margin:12px 0 0}
+.fm{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:28px}.fm span{background:#fff;border-radius:0;padding:8px 16px;font-size:14px}
+.dan{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:14px;text-align:left}
+.dfig{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,5vw,56px);text-align:left}
+.dfig figure{margin:0;display:flex;flex-direction:column}
+.dfig img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.dfig .ancha{grid-column:1/-1}.dfig .ancha img{aspect-ratio:auto;max-height:78vh;padding:clamp(12px,2vw,28px)}
+.dfig a{display:block;cursor:zoom-in}
+.dfig figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+@media(max-width:700px){.dfig{grid-template-columns:minmax(0,1fr)}}
+.dan div{background:var(--alt);border-radius:var(--r);padding:26px}
+.dan h3{margin-bottom:8px}.dan p{margin:0;color:var(--mut);font-size:15px}
+</style>
+<section class="band alt cen">
+  <div class="in">
+    <h1>Levantamientos 3D</h1>
+    <p class="lead" style="margin:20px auto 0">Escaneamos el edificio por dentro y por fuera y, sobre la nube de puntos, dibujamos el estado actual y los daños.</p>
+    <ol class="pasos">{pasos.map(([t, x]) => <li><b>{t}</b><p>{x}</p></li>)}</ol>
+  </div>
+</section>
+<section class="band cen" id="danos">
+  <div class="in">
+    <h2>Mapeado de daños</h2>
+    <p class="lead" style="margin:18px auto 0">Lesiones, mediciones y planos de actuación, dibujados sobre el levantamiento.</p>
+    <div class="dfig">
+      <figure class="ancha"><a href="/img/danos/camarillas_l01.webp" aria-label="Ver la lámina a tamaño completo"><img src="/img/danos/camarillas_l01-m.webp" alt="Alzado principal de la iglesia de Camarillas sobre el fotoalzado, con las fisuras, deformaciones, faltantes, erosiones y juntas abiertas dibujadas y numeradas, y su leyenda" loading="lazy"></a><figcaption>Estructura y pérdida de material: cada lesión numerada, con su código, su intensidad y si está activa. Alzado principal de la iglesia de Camarillas.</figcaption></figure>
+      <figure><a href="/img/danos/camarillas_l02.webp" aria-label="Ver la lámina a tamaño completo"><img src="/img/danos/camarillas_l02-m.webp" alt="El mismo alzado con las manchas, chorreados, pátinas biológicas, vegetación y reparaciones anteriores dibujadas, y su leyenda" loading="lazy"></a><figcaption>Superficie, agua y vegetación, en el mismo alzado.</figcaption></figure>
+      <figure><a href="/img/danos/camarillas_l03.webp" aria-label="Ver la lámina a tamaño completo"><img src="/img/danos/camarillas_l03-m.webp" alt="Lectura estratigráfica del alzado: unidades estratigráficas coloreadas por fases y la matriz que las relaciona" loading="lazy"></a><figcaption>Lectura estratigráfica: unidades, fases y matriz del paramento.</figcaption></figure>
+      <figure><a href="/img/danos/villarroya_danos.webp" aria-label="Ver la lámina de daños a tamaño completo"><img src="/img/danos/villarroya_danos-m.webp" alt="Lámina de daños existentes de la Torre del Homenaje de Villarroya de los Pinares: plantas, alzados y secciones con las lesiones numeradas y su leyenda" loading="lazy"></a><figcaption>Daños existentes, cara por cara. Torre del Homenaje, Villarroya de los Pinares.</figcaption></figure>
+    </div>
+    <div class="dan">
+      <div><h3>Lesiones</h3><p>Fisuras, faltantes, humedades, pátinas y vegetación, fachada por fachada. Con la terminología normalizada (NORMAL 1/88, UNI 11182, ICOMOS-ISCS), su intensidad y si está activa.</p></div>
+      <div><h3>Lectura de paramentos</h3><p>Unidades estratigráficas, fases constructivas y su matriz: qué es original, qué se añadió y qué se perdió.</p></div>
+      <div><h3>Mediciones</h3><p>Superficies y longitudes de cada lesión y de cada actuación, sacadas del dibujo.</p></div>
+      <div><h3>Planos de actuación</h3><p>Qué se hace en cada zona: limpieza, consolidación, reintegración, sustitución o desmontaje.</p></div>
+      <div><h3>Despiece</h3><p>Numeración de sillares y piezas que se desmontan, para volver a colocarlas en su sitio.</p></div>
+      <div><h3>Presupuesto</h3><p>Partidas y mediciones del proyecto ligadas a los planos de daños y de actuación.</p></div>
+    </div>
+  </div>
+</section>
+<section class="band osc" id="estudios">
+  <div class="in est">
+    <div>
+      <h2>Para otros estudios</h2>
+      <p class="lead" style="margin-top:18px">Hacemos el trabajo de campo y entregamos el estado actual medido y el mapeado de daños, en Aragón y en la Comunitat Valenciana.</p>
+      <p style="margin-top:26px"><a class="btn p" href="/contacto/">Pedir presupuesto</a></p>
+    </div>
+    <ul class="ent">
+      <li><b>Estado actual</b>Plantas, alzados y secciones del edificio, medidos sobre la nube de puntos.</li>
+      <li><b>Mapeado de daños</b>Lesiones y actuaciones dibujadas y medidas.</li>
+      <li><b>Ortofotos y modelo 3D</b>Fachadas, cubiertas y entorno, a escala.</li>
+    </ul>
+  </div>
+</section>
+<div>
+  <div class="oc"><h2>Iglesia de Camarillas</h2><p>La iglesia, con la nave hundida: modelo 3D, nube de puntos, sección longitudinal y alzado principal.</p></div>
+  <Orbita n="camarillas" />
+  <div class="oc"><h2>Sección longitudinal</h2></div>
+  <Orbita n="camarillas_seccion" />
+  <div class="oc"><h2>Alzado principal</h2><p>Sobre la ortofoto de la fachada se leen las marcas que numeran cada sillar del hastial antes de desmontarlo.</p></div>
+  <Orbita n="camarillas_alzado" />
+  <p style="text-align:center;padding:24px 16px 0"><a class="lnk" href="/proyectos/camarillas/">Iglesia de Camarillas</a></p>
+</div>
+<div class="alt">
+  <div class="oc"><h2>San Miguel de Cantavieja</h2><p>Sección por el acceso, con el interior, el porche y las fachadas norte y oeste.</p></div>
+  <Orbita n="cantavieja_seccion" />
+  <div class="oc"><h2>Planta</h2><p>Corte de la nube a un metro del suelo: muros, capillas, ábside y columnas del porche.</p></div>
+  <Orbita n="cantavieja_planta" />
+  <p style="text-align:center;padding:24px 16px 0"><a class="lnk" href="/proyectos/cantavieja/">San Miguel de Cantavieja</a></p>
+</div>
+<div style="padding-bottom:48px">
+  <div class="oc"><h2>Antes y después</h2><p>Torre de Santa Elena, Godos. Modelo de 2020, antes de la obra, y torre restaurada.</p></div>
+  <Orbita n="godos" />
+</div>
+<section class="band">
+  <div class="in cen">
+    <h2>Presupuesto</h2>
+    <p class="acciones" style="margin-top:28px"><a class="btn p" href="/contacto/">Pedir presupuesto</a></p>
+  </div>
+</section>
+</Base>

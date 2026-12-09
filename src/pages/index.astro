@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+import Tarjeta from '../components/Tarjeta.astro';
+import Orbita from '../components/Orbita.astro';
+import { getCollection } from 'astro:content';
+import { ordenar } from '../lib/util';
+import { SERVICIOS, PREMIOS } from '../data/estudio';
+const todos = ordenar(await getCollection('proyectos'));
+const dest = todos.filter(p => p.data.destacado);
+const total = todos.length;
+const FONDOS: [string, string, string][] = [
+  ['catedral-teruel/01', 'Catedral de Teruel', 'catedral-teruel'],
+  ['atalaya/01', 'Ascensor urbano «Atalaya», Teruel', 'atalaya'],
+  ['torre-catedral/01', 'Torre de la Catedral de Teruel', 'torre-catedral'],
+  ['casa-grande-allepuz/02', 'Casa Grande de Allepuz', 'casa-grande-allepuz'],
+  ['estacion-perales/01', 'Antigua estación de Perales del Alfambra', 'estacion-perales'],
+  ['palacio-episcopal/01', 'Palacio Episcopal, Teruel', 'palacio-episcopal'],
+  ['torre-catedral/03', 'Torre de la Catedral desde el Palacio Episcopal', 'torre-catedral'],
+  ['atalaya/02', 'Ascensor urbano «Atalaya», Teruel', 'atalaya'],
+];
+const PASE: [string, string, string][] = [
+  ['modelo', 'Modelo 3D', 'Modelo 3D de la iglesia de San Miguel de Cantavieja, sin cubierta, con el interior a la vista'],
+  ['nube', 'Nube de puntos', 'La misma iglesia de Cantavieja convertida en nube de puntos'],
+  ['planta', 'Planta', 'Planta de la iglesia de Cantavieja dibujada sobre el corte de la nube, con el templo y el porche acotados'],
+  ['seccion', 'Sección', 'Sección por el acceso de la iglesia de Cantavieja, con la bóveda y la cubierta'],
+  ['alzado', 'Alzado', 'Alzado principal de la iglesia de Camarillas dibujado sobre la nube de puntos'],
+  ['danos', 'Mapeado de daños', 'Alzado de la iglesia de Camarillas con las fisuras, faltantes y juntas abiertas dibujadas y numeradas'],
+];
+---
+<Base titulo="Inicio" inicio>
+<style>
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#111;color:#fff;display:grid;place-items:center;text-align:center}
+.hero .fondos{position:absolute;inset:0}
+.hero .fondos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.6s ease,transform 8s linear}
+.hero .fondos img.ver{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,.28) 30%,rgba(0,0,0,.32) 65%,rgba(0,0,0,.6) 100%);pointer-events:none}
+.hero .t{position:relative;z-index:1;padding:0 max(4vw,20px);animation:sube 1.1s .2s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{color:#fff;max-width:12ch;margin:0 auto;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.hero .lead{color:#f5f5f7;margin:22px auto 26px;max-width:34ch}
+.hero .lnk{color:#fff}
+.hero .pie{position:absolute;z-index:1;left:0;right:0;bottom:22px;display:flex;justify-content:center;align-items:center;gap:14px;font-size:13px}
+.hero .pie a{color:#fff;text-decoration:none;opacity:.9}.hero .pie a:hover{text-decoration:underline}
+.hero .pts{display:flex;gap:6px}.hero .pts button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer}.hero .pts button[aria-current=true]{background:#fff}
+.hero .pts button{position:relative}.hero .pts button::after{content:"";position:absolute;inset:-14px}
+@keyframes sube{from{opacity:0;transform:translateY(24px)}}
+.cab{text-align:center;margin-bottom:clamp(28px,4vw,48px)}
+.cab .chips{justify-content:center;margin-top:24px}
+.grid{display:grid;gap:clamp(44px,5vw,64px) clamp(18px,2vw,28px);grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.mas{text-align:center;margin:clamp(32px,4vw,48px) 0 0}
+</style>
+<section class="hero" aria-label="Portada">
+  <div class="fondos">
+    {FONDOS.map(([f, t], i) => <img src={i === 0 ? `/img/proyectos/${f}.webp` : undefined} data-src={`/img/proyectos/${f}.webp`} data-m={`/img/proyectos/${f}-m.webp`} alt={t} class={i === 0 ? 'ver' : undefined} fetchpriority={i === 0 ? 'high' : undefined} />)}
+  </div>
+  <div class="t">
+    <h1>Estudio de arquitectura y urbanismo</h1>
+    <p class="lead">Restauración del patrimonio, planeamiento municipal, edificación y levantamientos 3D. Desde 1984, en Aragón y la Comunitat Valenciana.</p>
+    <div class="acciones" style="justify-content:center"><a class="lnk" href="/proyectos/">Ver proyectos</a><a class="lnk" href="/servicios/levantamientos-3d/">Levantamientos 3D</a></div>
+  </div>
+  <div class="pie">
+    <a id="fpie" href={`/proyectos/${FONDOS[0][2]}/`}>{FONDOS[0][1]}</a>
+    <span class="pts" role="group" aria-label="Fotos de portada">{FONDOS.map((_, i) => <button type="button" aria-label={`Foto ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'}></button>)}</span>
+  </div>
+</section>
+<script is:inline define:vars={{ FONDOS }}>
+{
+  const h = document.querySelector('.hero'), ims = [...h.querySelectorAll('.fondos img')], pts = [...h.querySelectorAll('.pts button')], pie = document.getElementById('fpie');
+  const movil = matchMedia('(max-width:900px)').matches, quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const src = im => movil ? im.dataset.m : im.dataset.src;
+  if (movil) ims[0].src = src(ims[0]);
+  let orden = ims.map((_, i) => i).slice(1).sort(() => Math.random() - .5);
+  orden.unshift(Math.floor(Math.random() * ims.length));
+  orden = [orden[0], ...ims.map((_, i) => i).filter(i => i !== orden[0]).sort(() => Math.random() - .5)];
+  let k = 0, cur = 0, temp;
+  const ver = i => {
+    const im = ims[i]; if (!im.getAttribute('src')) im.src = src(im);
+    const go = () => { ims.forEach((x, j) => x.classList.toggle('ver', j === i)); pts.forEach((p, j) => p.setAttribute('aria-current', String(j === i))); pie.textContent = FONDOS[i][1]; pie.href = pie.href.replace(/proyectos\/[^/]+\//, 'proyectos/' + FONDOS[i][2] + '/'); cur = i; };
+    (im.decode ? im.decode() : Promise.resolve()).then(go, go);
+  };
+  if (orden[0] !== 0) { ims[0].classList.remove('ver'); ver(orden[0]); }
+  const sig = () => { k = (k + 1) % orden.length; ver(orden[k]); };
+  const arranca = () => { clearInterval(temp); if (!quieto) temp = setInterval(sig, 6500); };
+  pts.forEach((p, i) => p.addEventListener('click', () => { k = orden.indexOf(i); ver(i); arranca(); }));
+  addEventListener('load', () => ims.forEach(im => { if (!im.getAttribute('src')) { const x = new Image(); x.src = src(im); } }));
+  arranca();
+}
+</script>
+
+<section class="band" id="proyectos">
+  <div class="in">
+    <div class="cab">
+      <h2>Proyectos</h2>
+      <div class="chips" role="group" aria-label="Filtrar por tipo">
+        <button class="chip" data-f="todo" aria-pressed="true">Todos</button>
+        <button class="chip" data-f="patrimonio" aria-pressed="false">Patrimonio</button>
+        <button class="chip" data-f="obra-nueva" aria-pressed="false">Obra nueva</button>
+        <button class="chip" data-f="3d" aria-pressed="false">Con modelo 3D</button>
+      </div>
+    </div>
+    <div class="grid" id="grid">
+      {dest.map((p, i) => <Tarjeta p={p} grande={i === 0} />)}
+    </div>
+    <p class="mas"><a class="lnk" href="/proyectos/">Ver los {total} proyectos</a></p>
+  </div>
+</section>
+
+<section class="band alt cen" id="tres-d" style="padding-bottom:0">
+  <div class="in">
+    <h2>Levantamientos 3D</h2>
+    <p class="lead" style="margin:18px auto 0">Escaneamos el edificio por dentro y por fuera y, sobre la nube de puntos, dibujamos plantas, alzados, secciones y el mapeado de daños.</p>
+  </div>
+</section>
+<div class="alt"><Orbita n="camarillas" /></div>
+<section class="band alt cen" style="padding-top:clamp(24px,3vw,40px)">
+  <div class="acciones"><a class="btn p" href="/servicios/levantamientos-3d/">Ver el proceso completo</a></div>
+</section>
+
+<style>
+.tiles{display:grid;gap:14px;grid-template-columns:1fr;padding:14px}
+@media(min-width:900px){.tiles{grid-template-columns:1fr 1fr}}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:clamp(40px,5vw,60px) clamp(24px,3vw,40px) 0;min-height:clamp(480px,46vw,620px);background:var(--alt);border-radius:var(--rt);overflow:hidden;text-decoration:none;color:inherit}
+.tile.osc{background:#000;color:#f5f5f7}
+.tile h3{font-size:clamp(30px,3.2vw,44px);letter-spacing:-.03em;line-height:1.08}
+.tile p{margin:0;max-width:34ch;font-size:clamp(17px,1.5vw,21px);letter-spacing:-.02em;line-height:1.35}
+.tile .lnk{margin-top:4px}
+.tile .fig{margin-top:auto;width:100%;display:grid;place-items:end center;padding-top:28px}
+.tile .fig img{width:100%;max-width:560px;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r) var(--r) 0 0}
+.tile .fig img.lam{object-fit:cover;object-position:0 0;background:#fff;padding:14px 14px 0}
+.tile .fig img.libre{object-fit:contain;border-radius:0;aspect-ratio:auto;max-height:300px;width:auto}
+.esc{display:grid;gap:6px;width:min(100%,300px);margin:0 auto 48px}.esc i{display:block;height:22px;border-radius:0;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+.tile.ancho{grid-column:1/-1}
+.tile .fig.pase{display:block;max-width:760px;margin-left:auto;margin-right:auto}
+.pase{position:relative}
+.pase figure{margin:0;position:absolute;inset:28px 0 0;opacity:0;transition:opacity .9s}
+.pase figure:first-child{position:relative;inset:auto}
+.pase figure.on{opacity:1}
+.tile .fig.pase img{max-width:none;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.pase figcaption{position:absolute;left:0;bottom:0;padding:9px 14px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;letter-spacing:-.01em}
+@media (prefers-reduced-motion:reduce){.pase figure{transition:none}}
+</style>
+<section class="tiles" aria-label="Servicios con página propia">
+  <a class="tile ancho" href="/servicios/levantamientos-3d/#estudios">
+    <h3>Levantamientos para otros estudios</h3>
+    <p>Modelo 3D, nube de puntos, planos de estado actual y mapeado de daños.</p>
+    <span class="lnk">Ver el servicio</span>
+    <div class="fig pase" data-pase>{PASE.map(([f, t, al], i) => <figure class={i === 0 ? 'on' : undefined}><img src={`/img/estudios/${f}.webp`} alt={al} width="960" height="720" loading={i === 0 ? undefined : 'lazy'}><figcaption>{t}</figcaption></figure>)}</div>
+  </a>
+  <a class="tile" href="/servicios/certificado-energetico/">
+    <h3>Certificados energéticos</h3>
+    <p>Precio cerrado al momento, con desplazamiento, IVA y tasa de registro. También para ayudas y deducciones en el IRPF.</p>
+    <span class="lnk">Calcular el precio</span>
+    <div class="fig"><span class="esc" aria-hidden="true"><i style="width:40%;background:#00843D"></i><i style="width:52%;background:#4BA946"></i><i style="width:64%;background:#BED62F"></i><i style="width:76%;background:#FFE500"></i><i style="width:88%;background:#FCB814"></i><i style="width:100%;background:#E5342A"></i></span></div>
+  </a>
+  <a class="tile" href="/maquetas/">
+    <h3>Maquetas impresas en 3D</h3>
+    <p>Edificios, conjuntos y piezas de patrimonio, para clientes y para otros estudios.</p>
+    <span class="lnk">Abrir el simulador</span>
+    <div class="fig"><img src="/img/proyectos/godos/00-m.webp" alt="Modelo 3D de la torre de Santa Elena de Godos" loading="lazy"></div>
+  </a>
+</section>
+
+<style>
+.srv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:36px 40px;margin-top:clamp(36px,5vw,60px);text-align:left}
+.srv h3{margin-bottom:12px}
+.srv ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px;color:var(--mut)}
+.srv a{text-decoration:none}
+</style>
+<section class="band cen" id="servicios">
+  <div class="in">
+    <h2>Servicios</h2>
+    <p class="lead" style="margin-top:16px">Para ayuntamientos, obispados, administraciones, particulares y otros estudios.</p>
+    <div class="srv">
+      {SERVICIOS.map(s => <div><h3>{s.h ? <a href={s.h}>{s.t}</a> : s.t}</h3><ul>{s.l.map(x => <li>{x}</li>)}</ul></div>)}
+    </div>
+    <p class="mas" style="margin-top:44px"><a class="lnk" href="/servicios/">Todos los servicios</a></p>
+  </div>
+</section>
+
+<style>
+.dos{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));padding:0 14px 14px}
+.dos>div{background:var(--alt);border-radius:var(--rt);padding:clamp(36px,5vw,64px) clamp(24px,4vw,56px)}
+.dos>div.osc{background:#000}
+.pr{list-style:none;margin:28px 0 0;padding:0}
+.pr li{display:grid;grid-template-columns:4em minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.pr b{font-weight:600;font-variant-numeric:tabular-nums}
+.pr span{color:var(--mut)}
+</style>
+<section class="dos">
+  <div>
+    <h2 style="font-size:clamp(30px,3.2vw,44px)">Premios</h2>
+    <ul class="pr">{PREMIOS.map(([a, t, o, h]) => <li><b>{a}</b><div>{t}<br><span>{h ? <a href={h}>{o}</a> : o}</span></div></li>)}</ul>
+    <p style="margin:22px 0 0"><a class="lnk" href="/concursos/">Concursos y premios</a></p>
+  </div>
+  <div class="osc" style="display:flex;flex-direction:column;justify-content:space-between;gap:28px">
+    <h2 style="font-size:clamp(30px,3.2vw,44px)">Estudio</h2>
+    <p class="lead" style="margin:0">Joaquín Andrés Rubio fundó el estudio en 1984. Hoy trabaja con Lorenzo Andrés Iniesta, arquitecto por la UPV y máster en conservación del patrimonio arquitectónico por la UPV.</p>
+    <p style="margin:0"><a class="lnk" href="/estudio/">Conocer el estudio</a></p>
+  </div>
+</section>
+<script>
+{
+  const g = document.getElementById('grid')!;
+  document.querySelectorAll<HTMLButtonElement>('#proyectos .chip').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#proyectos .chip').forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+    const f = b.dataset.f;
+    g.querySelectorAll<HTMLElement>('.tarj').forEach(c => c.hidden = !(f === 'todo' || c.dataset.tipo === f || (f === '3d' && c.dataset['3d'])));
+  }));
+}
+</script>
+<script is:inline>
+(() => {
+  const p = document.querySelector('[data-pase]'); if (!p) return;
+  const f = [...p.querySelectorAll('figure')]; let i = 0;
+  setInterval(() => { if (document.hidden) return; f[i].classList.remove('on'); i = (i + 1) % f.length; f[i].classList.add('on'); }, 3200);
+})();
+</script>
+</Base>

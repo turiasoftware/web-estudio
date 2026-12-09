@@ -1,0 +1,199 @@
+<style>
+.sim{color-scheme:light;--papel:#fff;--tinta:#000;--gris:#6b6b6b;--texto:#1d1d1d;--linea:#e2e0dd;--blanco:#f7f7f6;--sel:#fff;--suave:#ececea;--acc:#000;--sombra:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);--bed:#fafaf9;--grid:#e6e4e1}
+.sim *{box-sizing:border-box;min-width:0}
+.sim{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.6 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.sim .band{padding:clamp(40px,8vh,96px) max(5vw,18px) 80px}
+.sim .wrap{max-width:1180px;margin:0 auto}
+.sim .etq{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tinta)}
+.sim h1{font-size:clamp(38px,5.6vw,72px);font-weight:600;letter-spacing:-.035em;letter-spacing:-.01em;line-height:1.12;margin:.6rem 0 1rem;text-wrap:balance}
+.sim .lead{color:var(--texto);max-width:40rem;margin:0}
+.sim .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:48px}
+.sim .side{position:sticky;top:20px}
+.sim fieldset{border:0;margin:0 0 34px;padding:0}
+.sim legend{font-weight:600;font-size:1.3rem;letter-spacing:-.005em;margin-bottom:14px;padding:0}
+.sim legend span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--tinta);font-size:.8rem;margin-right:10px;vertical-align:3px}
+.sim .opts{display:flex;flex-wrap:wrap;gap:10px}
+.sim .opts label{position:relative;flex:1 1 150px}
+.sim .opts input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sim .opts .chip{display:flex;flex-direction:column;justify-content:center;height:100%;min-height:56px;padding:11px 16px;border-radius:var(--r);background:var(--blanco);border:1px solid var(--linea);cursor:pointer;font-size:.98rem;transition:background .2s,border-color .2s,box-shadow .2s}
+.sim .opts .chip small{color:var(--gris);font-size:.8rem;line-height:1.35;margin-top:2px}
+.sim .opts label:hover .chip{border-color:#bfb7aa}
+.sim .opts input:checked+.chip{background:var(--sel);border-color:var(--tinta);box-shadow:var(--sombra),inset 0 0 0 1px var(--tinta)}
+.sim .opts input:focus-visible+.chip{outline:2px solid var(--tinta);outline-offset:3px}
+.sim .sw{display:inline-block;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);vertical-align:-2px;margin-right:8px}
+.sim .seg{display:flex;padding:3px;border-radius:var(--r);background:var(--suave);gap:2px}
+.sim .seg label{flex:1;position:relative}
+.sim .seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.sim .seg .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:6px 10px;border-radius:var(--r);font-size:.92rem;cursor:pointer;transition:background .2s,box-shadow .2s}
+.sim .seg .chip small{color:var(--gris);font-size:.75rem;line-height:1.2}
+.sim .seg input:checked+.chip{background:var(--sel);box-shadow:0 1px 3px rgba(43,41,37,.14),0 0 0 .5px rgba(43,41,37,.08)}
+.sim .seg input:focus-visible+.chip{outline:2px solid var(--tinta);outline-offset:1px}
+.sim .seg+.seg{margin-top:10px}
+.sim .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sim .f label{display:block;font-size:.8rem;color:var(--gris);margin:0 0 5px 4px}
+.sim input[type=number],.sim select{width:100%;min-height:48px;font:16px var(--f);color:var(--tinta);background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r);padding:10px 14px;transition:border-color .2s,box-shadow .2s;-moz-appearance:textfield}
+.sim input[type=number]::-webkit-inner-spin-button{opacity:.35}
+.sim select{appearance:none;-webkit-appearance:none;padding-right:40px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2377726a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
+.sim input[type=number]:focus,.sim select:focus{outline:none;border-color:var(--tinta);box-shadow:0 0 0 3px rgba(43,41,37,.1)}
+.sim .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 16px;border-radius:0;background:var(--blanco);border:1px solid var(--linea);margin-top:12px;cursor:pointer}
+.sim .toggle small{display:block;color:var(--gris);font-size:.8rem}
+.sim .toggle input{appearance:none;-webkit-appearance:none;flex:none;width:51px;height:31px;border-radius:31px;background:#d6d0c6;position:relative;cursor:pointer;transition:background .25s;margin:0}
+.sim .toggle input::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .25s}
+.sim .toggle input:checked{background:var(--tinta)}
+.sim .toggle input:checked::after{transform:translateX(20px)}
+.sim .toggle input:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.sim .hint{font-size:.85rem;color:var(--gris);margin:10px 0 0 4px;line-height:1.5}
+.sim .card{background:var(--blanco);border-radius:var(--r);padding:22px;box-shadow:var(--sombra)}
+.sim .fig{position:relative;aspect-ratio:1/1;min-height:260px;border-radius:var(--r);overflow:hidden;background:var(--bed);border:1px solid var(--grid)}
+.sim .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.sim .price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:20px 0 2px}
+.sim .price b{font-size:clamp(2rem,4.4vw,2.8rem);line-height:1.05;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
+.sim .price span{color:var(--gris);font-size:.82rem}
+.sim .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin:14px 0;font-size:.9rem}
+.sim .facts div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--linea);padding:7px 0}
+.sim .facts dd{margin:0;white-space:nowrap;text-align:right}
+.sim .facts dt{color:var(--gris)}
+.sim table{width:100%;border-collapse:collapse;font-size:.9rem}
+.sim td{padding:7px 0;border-bottom:1px solid var(--linea)}
+.sim td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sim .warn{padding:10px 14px;margin:10px 0 0;font-size:.85rem;line-height:1.5;border-radius:var(--r);background:var(--suave);color:var(--texto)}
+.sim .need{margin:12px 0 0;padding-left:22px}
+.sim .need li{margin:3px 0}
+.sim button,.sim .btn2{min-height:48px;padding:12px 24px;border-radius:var(--r);border:0;font:16px var(--f);cursor:pointer;transition:transform .15s,background .2s}
+.sim button:active{transform:scale(.98)}
+.sim .btn{background:var(--tinta);color:#fff;width:100%}
+.sim .btn2{background:transparent;color:var(--tinta);border:1px solid var(--tinta)!important}
+.sim button:focus-visible,.sim .btn2:focus-visible,.sim summary:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+.sim .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.sim .paym{display:flex;justify-content:center;gap:8px;margin:14px 0 0;flex-wrap:wrap}
+.sim .paym span{font-size:.78rem;padding:4px 10px;border-radius:var(--r);border:1px solid var(--linea);color:var(--texto)}
+.sim .pago{margin-top:12px;padding:12px 14px;border-radius:var(--r);background:var(--suave);font-size:.88rem;color:var(--texto)}
+.sim .pago p{margin:0}
+.sim #resumen{display:none;margin-top:16px}
+.sim #resumen.on{display:block}
+.sim pre{overflow-x:auto;white-space:pre-wrap;font:.82rem/1.55 ui-monospace,Menlo,monospace;background:var(--papel);border-radius:var(--r);padding:14px;margin:8px 0}
+.sim details{margin-top:8px;border-top:1px solid var(--linea);padding-top:8px}
+.sim summary{cursor:pointer;color:var(--gris);font-size:.9rem;min-height:44px;display:flex;align-items:center}
+.sim .set{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:8px}
+.sim .note{font-size:.8rem;color:var(--gris);margin-top:10px}
+.sim a{color:var(--tinta)}
+@media(max-width:880px){.sim .grid{grid-template-columns:minmax(0,1fr)}
+.sim .side{position:static}}
+
+@media(max-width:600px){.sim .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sim .facts{grid-template-columns:minmax(0,1fr)}
+.sim .card{padding:16px;border-radius:var(--r)}}
+
+@media(prefers-reduced-motion:no-preference){.sim #pieces rect{transition:all .35s ease}}
+
+</style>
+<div class="sim">
+<div class="etq">Maquetas e impresión 3D</div>
+<h1>Pide tu maqueta impresa en 3D</h1>
+<p class="lead">Cuéntanos qué necesitas y te damos al momento el tamaño, las piezas y una horquilla de precio. El precio se cierra cuando revisamos tus archivos.</p>
+
+<div class="grid">
+<form id="f" autocomplete="off">
+<fieldset><legend><span>1</span>Qué quieres imprimir</legend>
+<div class="opts" id="tipo">
+<label><input type="radio" name="tipo" value="edificio" checked><span class="chip">Edificio<small>1:50 a 1:200</small></span></label>
+<label><input type="radio" name="tipo" value="conjunto"><span class="chip">Conjunto urbano o terreno<small>1:500 a 1:2000</small></span></label>
+<label><input type="radio" name="tipo" value="pieza"><span class="chip">Pieza o detalle<small>patrimonio, prototipo</small></span></label>
+<label><input type="radio" name="tipo" value="archivo"><span class="chip">Solo imprimir mi archivo<small>para estudios</small></span></label>
+</div>
+<div class="f" id="subw" style="margin-top:10px"><label for="sub">Qué edificio</label>
+<select id="sub"><option value="piso">Piso o apartamento</option><option value="casa" selected>Casa unifamiliar</option><option value="bloque">Edificio de viviendas o equipamiento</option></select></div>
+</fieldset>
+
+<fieldset><legend><span>2</span>Qué nos envías</legend>
+<div class="opts">
+<label><input type="radio" name="arch" value="stl" checked><span class="chip">Modelo listo<small>STL, 3MF u OBJ</small></span></label>
+<label><input type="radio" name="arch" value="modelo"><span class="chip">Modelo 3D de otro programa<small>SKP, IFC, RVT, 3DM, DWG 3D</small></span></label>
+<label><input type="radio" name="arch" value="planos"><span class="chip">Solo planos<small>DWG, DXF o PDF con alturas</small></span></label>
+<label><input type="radio" name="arch" value="idea"><span class="chip">Solo una idea<small>boceto, fotos o descripción</small></span></label>
+</div>
+<ul class="need hint" id="need"></ul></fieldset>
+
+<fieldset><legend><span>3</span>Tamaño y escala</legend>
+<div id="real">
+<div class="row">
+<div class="f"><label for="L">Largo real (m)</label><input id="L" type="number" min="0.1" step="0.1" value="14"></div>
+<div class="f"><label for="W">Ancho real (m)</label><input id="W" type="number" min="0.1" step="0.1" value="10"></div>
+<div class="f"><label for="H">Alto real (m)</label><input id="H" type="number" min="0.1" step="0.1" value="7.5"></div>
+</div>
+<div class="f" style="margin-top:10px"><label for="esc">Escala</label>
+<select id="esc"><option value="50">1:50</option><option value="100" selected>1:100</option><option value="200">1:200</option><option value="500">1:500</option><option value="1000">1:1000</option><option value="2000">1:2000</option></select></div>
+</div>
+<div id="direct" hidden>
+<div class="row">
+<div class="f"><label for="l2">Largo (mm)</label><input id="l2" type="number" min="5" step="1" value="120"></div>
+<div class="f"><label for="w2">Ancho (mm)</label><input id="w2" type="number" min="5" step="1" value="80"></div>
+<div class="f"><label for="h2">Alto (mm)</label><input id="h2" type="number" min="5" step="1" value="60"></div>
+</div>
+<div class="f" style="margin-top:10px"><label for="uds">Unidades</label><input id="uds" type="number" min="1" step="1" value="1"></div>
+</div>
+<p class="hint">La impresora trabaja hasta 256 × 256 × 256 mm por pieza. Si la maqueta es mayor, la dividimos y la montamos sobre la base.</p>
+</fieldset>
+
+<fieldset><legend><span>4</span>Material y acabado</legend>
+<div class="opts">
+<label><input type="radio" name="mat" value="blanco" checked><span class="chip"><span><i class="sw" style="background:#f7f7f5"></i>Blanco</span></span></label>
+<label><input type="radio" name="mat" value="gris"><span class="chip"><span><i class="sw" style="background:#8d9196"></i>Gris</span></span></label>
+<label><input type="radio" name="mat" value="madera"><span class="chip"><span><i class="sw" style="background:#b88a5a"></i>Acabado madera</span></span></label>
+<label><input type="radio" name="mat" value="transp"><span class="chip"><span><i class="sw" style="background:linear-gradient(135deg,#dfeef3,#ffffff)"></i>Transparente</span></span></label>
+<label><input type="radio" name="mat" value="multi"><span class="chip"><span><i class="sw" style="background:conic-gradient(#f7f7f5 0 25%,#8d9196 0 50%,#b88a5a 0 75%,#dfeef3 0)"></i>Combinado</span><small>hasta 4 colores</small></span></label>
+</div>
+<label class="toggle"><span>Base de madera<small>Tablero con margen de 2 cm alrededor</small></span><input type="checkbox" id="base" role="switch"></label></fieldset>
+
+<fieldset><legend><span>5</span>Plazo y entrega</legend>
+<div class="seg">
+<label><input type="radio" name="plazo" value="normal" checked><span class="chip">Normal<small>7 a 10 días</small></span></label>
+<label><input type="radio" name="plazo" value="urg"><span class="chip">Urgente<small>3 a 4 días</small></span></label>
+</div>
+<div class="seg">
+<label><input type="radio" name="ent" value="teruel" checked><span class="chip">Recogida en Teruel</span></label>
+<label><input type="radio" name="ent" value="envio"><span class="chip">Envío a península</span></label>
+</div></fieldset>
+
+<details><summary>Tarifas del estudio (para ajustar el simulador)</summary>
+<div class="set">
+<div class="f"><label for="tF">Modelado (× tabla base)</label><input id="tF" type="number" step="0.05" value="1"></div>
+<div class="f"><label for="tH">Hora de montaje (€)</label><input id="tH" type="number" step="1" value="25"></div>
+<div class="f"><label for="tM">Hora de máquina (€)</label><input id="tM" type="number" step="0.5" value="2.5"></div>
+<div class="f"><label for="tG">Material (€/g)</label><input id="tG" type="number" step="0.01" value="0.06"></div>
+<div class="f"><label for="tV">Velocidad (g/h)</label><input id="tV" type="number" step="1" value="15"></div>
+<div class="f"><label for="tE">Envío (€)</label><input id="tE" type="number" step="1" value="12"></div>
+<div class="f"><label for="tMin">Pedido mínimo (€)</label><input id="tMin" type="number" step="1" value="20"></div>
+<div class="f"><label for="tS">Señal para reservar (€)</label><input id="tS" type="number" step="5" value="30"></div>
+</div>
+<p class="note">Tarifas de prueba, pendientes de fijar por el estudio. En la web publicada este panel no se muestra.</p>
+</details>
+</form>
+
+<aside class="side"><div class="card">
+<div class="fig"><svg id="bed" role="img" aria-label="Planta de la maqueta sobre la cama de impresión"></svg></div>
+<div class="price"><b id="rango">—</b><span>sin IVA · orientativo</span></div>
+<div class="hint" id="iva" style="margin:0"></div>
+<dl class="facts" id="facts"></dl>
+<table id="desg"></table>
+<div id="avisos"></div>
+<div class="acts">
+<button type="button" class="btn" id="reservar"><span>Reservar con señal de <span id="senalTxt">30 €</span></span></button>
+<button type="button" class="btn2" id="pedir" style="width:100%">Solo pedir presupuesto</button>
+</div>
+<p class="paym"><span>Apple Pay</span><span>Google Pay</span><span>Tarjeta</span></p>
+<p class="hint" style="text-align:center;margin-left:0">La señal se descuenta del total. Si al revisar los archivos no te encaja el presupuesto cerrado, te la devolvemos.</p>
+<div id="pago" class="pago" hidden>
+<p><b>Enlace de pago pendiente de crear.</b> En la web publicada este botón abre la página de pago segura de Stripe, donde se paga con Apple Pay, Google Pay o tarjeta. Después se envía el resumen con los archivos.</p>
+</div>
+<div id="resumen">
+<pre id="txt"></pre>
+<div class="acts" style="margin-top:0">
+<button type="button" class="btn2" id="copiar">Copiar resumen</button>
+<a class="btn2" id="mail" href="#" style="display:inline-flex;align-items:center;text-decoration:none">Abrir correo</a>
+</div>
+<p class="hint">Envíalo con tus archivos a valencia@joaquinandresarquitectos.es o teruel@joaquinandresarquitectos.es (si pesan mucho, con un enlace de descarga), o llámanos o escríbenos por WhatsApp al 978 61 79 10.</p>
+</div>
+</div></aside>
+</div>
+</div>

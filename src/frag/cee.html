@@ -1,0 +1,100 @@
+<style>
+#certificado{border-top:1px solid var(--line)}
+.cee{display:grid;gap:28px;align-items:start;margin-top:28px}
+@media(min-width:900px){.cee{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+#cfg{display:grid;gap:26px}
+#cfg fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+#cfg legend{font-size:18px;font-weight:600;letter-spacing:-.01em;padding:0;margin-bottom:10px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;width:1px;height:1px}
+.opt span{display:grid;gap:2px;height:100%;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);min-height:44px}
+.opt small{color:var(--mut);font-size:13px}
+.opt input:checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#fff}
+.opt input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.field{display:grid;gap:6px}.field label{font-size:14px}
+#cfg input[type=text],#cfg select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+#cp{max-width:180px;letter-spacing:.1em}
+#cfg select:disabled{opacity:.5}
+.or{font-size:13px;color:var(--mut);margin:4px 0 0}
+.hint{font-size:13px;color:var(--mut);margin:0}.hint.ok{color:var(--ink)}.hint.warn{color:#a8542a}
+.ticket{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:16px}
+@media(min-width:900px){.ticket{position:sticky;top:80px}}
+.ticket h3{font-size:16px;font-weight:700}
+.summary{margin:0;color:var(--mut);font-size:14px}
+.rows{margin:0}.row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.row small{display:block;color:var(--mut);font-size:13px}.row dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.total{display:flex;justify-content:space-between;align-items:baseline}.total strong{font-size:clamp(30px,4vw,38px);font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.quote{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}.quote p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.ticket h4{font-size:13px;font-weight:400;color:var(--mut);margin:0 0 6px}
+.list{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
+.btn{display:block;text-align:center;font:inherit;padding:13px 16px;border-radius:var(--r);border:1px solid var(--ink);cursor:pointer;text-decoration:none;min-height:44px}
+.btn.p{background:var(--ink);color:var(--bg)}.btn.g{background:transparent;color:var(--ink)}
+.acts{display:grid;gap:8px}.protonote{font-size:13px;color:var(--mut);margin:0}
+.scale{display:grid;gap:3px;width:120px}.bar{height:12px;font-size:10px;line-height:12px;padding-left:5px;color:#fff;font-weight:700;clip-path:polygon(0 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,0 100%)}.bar.d{color:#1b1b1b}
+details.notes{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+details.notes summary{cursor:pointer;font-size:16px;min-height:44px}
+.notes ul{max-width:80ch;font-size:14px}
+.notes table{border-collapse:collapse;font-size:14px;width:100%;min-width:420px}
+.notes th,.notes td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}.notes th{font-weight:400;color:var(--mut)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.cols{display:grid;gap:20px}@media(min-width:760px){.cols{grid-template-columns:1fr 2fr}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<section class="band" id="certificado">
+  <div class="in">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap">
+      <div><h2>Certificado de eficiencia energética</h2><p style="max-width:60ch;margin:12px 0 0">Cuatro preguntas y sale el precio cerrado, con desplazamiento, IVA y tasa de registro. Teruel, Valencia, Castellón y el norte de Alicante.</p></div>
+      <div class="scale" aria-hidden="true"><div class="bar" style="width:46%;background:#00843D">A</div><div class="bar" style="width:55%;background:#4BA946">B</div><div class="bar d" style="width:64%;background:#BED62F">C</div><div class="bar d" style="width:73%;background:#FFE500">D</div><div class="bar d" style="width:82%;background:#FCB814">E</div><div class="bar" style="width:91%;background:#F36F21">F</div><div class="bar" style="width:100%;background:#E52421">G</div></div>
+    </div>
+    <div class="cee">
+      <form id="cfg" novalidate>
+        <fieldset><legend>¿Para qué lo necesitas?</legend><div class="opts">
+          <label class="opt"><input type="radio" name="uso" value="venta" checked><span><b>Venta o alquiler</b><small>Un certificado</small></span></label>
+          <label class="opt"><input type="radio" name="uso" value="irpf"><span><b>Deducción en el IRPF</b><small>Antes y después de la obra</small></span></label>
+          <label class="opt"><input type="radio" name="uso" value="ayudas"><span><b>Ayudas a la rehabilitación</b><small>Con las memorias de la convocatoria</small></span></label>
+        </div></fieldset>
+        <fieldset><legend>Tipo de inmueble</legend><div class="opts">
+          <label class="opt"><input type="radio" name="tipo" value="piso" checked><span><b>Piso o apartamento</b><small>En un edificio</small></span></label>
+          <label class="opt"><input type="radio" name="tipo" value="unifamiliar"><span><b>Casa unifamiliar</b><small>Aislada, pareada o adosada</small></span></label>
+          <label class="opt"><input type="radio" name="tipo" value="local"><span><b>Local u oficina</b><small>Uso terciario</small></span></label>
+        </div></fieldset>
+        <fieldset><legend>Superficie construida</legend><div class="opts">
+          <label class="opt"><input type="radio" name="sup" value="pequeno"><span><b>Menos de 70 m²</b><small>Estudios y pisos pequeños</small></span></label>
+          <label class="opt"><input type="radio" name="sup" value="medio" checked><span><b>De 70 a 120 m²</b><small>La mayoría de pisos</small></span></label>
+          <label class="opt"><input type="radio" name="sup" value="amplio"><span><b>De 120 a 250 m²</b><small>Pisos grandes y casas</small></span></label>
+          <label class="opt"><input type="radio" name="sup" value="grande"><span><b>Más de 250 m²</b><small>Presupuesto a medida</small></span></label>
+        </div><p class="hint">Viene en la ficha catastral del inmueble.</p></fieldset>
+        <fieldset><legend>¿Dónde está?</legend>
+          <div class="field"><label for="cp">Código postal</label><input type="text" id="cp" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="44001"><p class="hint" id="cp-hint"></p></div>
+          <p class="or">o elige la comarca</p>
+          <div class="field"><label for="zona" class="sr">Comarca o ciudad</label><select id="zona"></select><p class="hint" id="zona-hint"></p></div>
+        </fieldset>
+      </form>
+      <aside class="ticket" aria-live="polite">
+        <h3>Precio orientativo</h3>
+        <p class="summary" id="summary"></p>
+        <div id="priced"><dl class="rows" id="rows"></dl><div class="total"><span>Total</span><strong id="total"></strong></div></div>
+        <div class="quote" id="quote" hidden><b>Te preparamos presupuesto</b><p id="quote-why"></p></div>
+        <div><h4>Incluye</h4><ul class="list" id="incluye"></ul></div>
+        <div><h4>Ten a mano</h4><ul class="list" id="docs"></ul></div>
+        <div class="acts">
+          <button type="button" class="btn p" id="pay">Reservar visita y pagar</button>
+          <p class="protonote" id="paynote" hidden>En la web publicada, este botón abre el pago de Stripe (tarjeta, Apple Pay, Google Pay o Bizum) y el calendario de visitas.</p>
+          <a class="btn g" id="wa" href="https://wa.me/34978617910">Preguntar por WhatsApp</a>
+          <p class="protonote" style="text-align:center">978 61 79 10 · C/ El Salvador 3, Teruel</p>
+        </div>
+      </aside>
+    </div>
+    <details class="notes"><summary>Cómo calcula el precio (solo para el estudio, no irá en la web)</summary>
+      <ul>
+        <li>Venta o alquiler en Valencia o Teruel ciudad: piso de menos de 70 m² 90 €, de 70 a 120 m² 120 €, de 120 a 250 m² 150 €; unifamiliar 200 €. Más IVA.</li>
+        <li>IRPF: el mismo precio más 50 € por el segundo certificado; desplazamiento una vez y tasa de los dos.</li>
+        <li>Ayudas: 450 € en ciudad y 500 € con desplazamiento, más IVA y la tasa de los dos certificados.</li>
+        <li>Tasa de registro: Comunitat Valenciana 10,19 € por certificado (a confirmar) y la mitad por el segundo; Aragón no cobra.</li>
+        <li>Distancia: línea recta desde Valencia o Teruel × 1,3. Locales, más de 250 m² y fuera de zona van a presupuesto.</li>
+      </ul>
+      <div class="cols"><div class="scroll"><table id="t-bandas" style="min-width:220px"><thead><tr><th>Distancia</th><th class="num">Suplemento</th></tr></thead><tbody></tbody></table></div><div class="scroll"><table id="t-zonas"><thead><tr><th>Comarca</th><th>Desde</th><th class="num">Km</th><th class="num">Suplemento</th></tr></thead><tbody></tbody></table></div></div>
+    </details>
+  </div>
+</section>

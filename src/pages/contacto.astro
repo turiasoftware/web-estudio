@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Contacto" descripcion="Joaquín Andrés Arquitectos. Teléfono y WhatsApp 978 61 79 10. teruel@joaquinandresarquitectos.es y valencia@joaquinandresarquitectos.es">
+<style>
+.ct{display:grid;gap:40px;margin-top:32px}
+@media(min-width:900px){.ct{grid-template-columns:1fr 1.2fr}}
+.d{display:grid;gap:22px;font-size:19px}
+.d p{margin:0}.d span{display:block;font-size:13px;color:var(--mut)}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;width:100%}
+textarea{min-height:150px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px}
+.ok{padding:14px 16px;border:1px solid var(--ink);border-radius:var(--r)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}.chk input{width:auto;margin-top:4px}
+</style>
+<section class="band">
+  <div class="in">
+    <h1>Contacto</h1>
+    <div class="ct">
+      <div class="d">
+        <p><span>Estudio</span>C/ El Salvador, 3<br>44001 Teruel</p>
+        <p><span>Teléfono y WhatsApp</span><a href="tel:+34978617910">978 61 79 10</a></p>
+        <p><span>Correo</span><a href="mailto:valencia@joaquinandresarquitectos.es">valencia@joaquinandresarquitectos.es</a><br><a href="mailto:teruel@joaquinandresarquitectos.es">teruel@joaquinandresarquitectos.es</a></p>
+        <p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn p" href="https://wa.me/34978617910" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="btn" href="tel:+34978617910">Llamar</a></p>
+        <p class="lab" style="font-size:14px">Si es para un certificado energético o una maqueta, el precio orientativo sale al momento en <a href="/servicios/certificado-energetico/">certificados</a> y en el <a href="/maquetas/">simulador de maquetas</a>.</p>
+      </div>
+      <form id="fc" novalidate>
+        <label>Nombre<input name="nombre" autocomplete="name" required></label>
+        <label>Correo o teléfono<input name="contacto" autocomplete="email" required></label>
+        <label>Qué necesitas<select name="tema"><option>Proyecto u obra</option><option>Patrimonio</option><option>Urbanismo o catastro</option><option>Levantamiento 3D</option><option>Levantamiento o fotogrametría para mi estudio</option><option>Certificados energéticos</option><option>Maqueta 3D</option><option>Otra cosa</option></select></label>
+        <label>Mensaje<textarea name="mensaje" required></textarea></label>
+        <label class="chk"><input type="checkbox" name="acepto" required> He leído la <a href="/privacidad/">política de privacidad</a>.</label>
+        <button class="btn p" type="submit" style="width:fit-content">Enviar</button>
+        <p class="ok" id="ok" hidden role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+{
+  const f = document.getElementById('fc') as HTMLFormElement, ok = document.getElementById('ok')!;
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!f.checkValidity()) { ok.hidden = false; ok.textContent = 'Falta algún dato: nombre, contacto, mensaje y la casilla de privacidad.'; return; }
+    ok.hidden = false;
+    ok.textContent = 'Prototipo: el formulario aún no envía. En la web publicada llegará al correo del estudio con un servicio de formularios sin cookies. Mientras tanto, escribe a valencia@joaquinandresarquitectos.es o teruel@joaquinandresarquitectos.es, o llama o escribe por WhatsApp al 978 61 79 10.';
+  });
+}
+</script>
+</Base>

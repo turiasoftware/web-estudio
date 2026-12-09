@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import sim from '../frag/sim.html?raw';
+---
+<Base titulo="Maquetas impresas en 3D" descripcion="Maquetas de arquitectura impresas en 3D para clientes y estudios: edificios, conjuntos, piezas de patrimonio. Simulador con tamaño, piezas y precio.">
+  <section class="band" style="background:#fff;color:#000"><div class="in"><Fragment set:html={sim} /></div></section>
+  <script is:inline src="/js/simulador.js"></script>
+</Base>

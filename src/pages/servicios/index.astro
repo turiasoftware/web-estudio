@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SERVICIOS } from '../../data/estudio';
+---
+<Base titulo="Servicios" descripcion="Patrimonio, urbanismo y catastro, proyecto y obra, levantamientos 3D, certificados energéticos y maquetas impresas en 3D.">
+<style>
+.b{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));margin-top:clamp(40px,5vw,64px);text-align:left}
+.b section{background:var(--alt);border-radius:var(--rt);padding:clamp(28px,4vw,48px)}
+.b h2{font-size:clamp(26px,2.6vw,34px);margin-bottom:18px}
+.b ul{margin:0;padding:0;list-style:none;display:grid;gap:0}
+.b li{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.her{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:14px;text-align:left}
+.her a{padding:clamp(28px,3vw,40px);border-radius:var(--rt);background:#000;color:#f5f5f7;text-decoration:none;display:grid;gap:10px;align-content:start}
+.her h3{color:#f5f5f7;font-size:24px}.her p{margin:0;color:#a1a1a6}.her .lnk{color:#2997ff}
+</style>
+<section class="band cen">
+  <div class="in">
+    <h1>Servicios</h1>
+    <p class="lead" style="margin-top:20px">Para ayuntamientos, obispados, administraciones, particulares y otros estudios, en Aragón y en la Comunitat Valenciana.</p>
+    <div class="b">
+      {SERVICIOS.map(s => <section><h2>{s.t}</h2><ul>{s.l.map(x => <li>{x}</li>)}</ul></section>)}
+    </div>
+    <div class="her">
+      <a href="/servicios/levantamientos-3d/"><h3>Levantamientos 3D</h3><p>Nube de puntos, planos de estado actual y mapeado de daños.</p><span class="lnk">Ver el servicio</span></a>
+      <a href="/servicios/certificado-energetico/"><h3>Certificados energéticos</h3><p>Precio cerrado al momento, con desplazamiento, IVA y tasa.</p><span class="lnk">Calcular el precio</span></a>
+      <a href="/maquetas/"><h3>Maquetas impresas en 3D</h3><p>Tamaño, piezas y horquilla de precio.</p><span class="lnk">Abrir el simulador</span></a>
+    </div>
+  </div>
+</section>
+</Base>

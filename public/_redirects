@@ -1,0 +1,4 @@
+# Redirecciones de la web antigua (WordPress). Completar con las URL exactas de /portfolio/
+# antes de cambiar el dominio, una línea por proyecto:
+# /portfolio/<slug-antiguo>/  /proyectos/<slug-nuevo>/  301
+/portfolio/*  /proyectos/  301

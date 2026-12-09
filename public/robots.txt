@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Prototipo: quitar este bloqueo al publicar
