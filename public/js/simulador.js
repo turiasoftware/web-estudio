@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 const val=n=>document.querySelector(`input[name=${n}]:checked`).value;
 const num=id=>Math.max(0,parseFloat($(id).value)||0);
-const eur=x=>Math.round(x).toLocaleString('es-ES')+' €';
+const eur=x=>Math.round(x).toLocaleString('es-ES')+' €';
 const BED=256, USE=240;
 // Enlace de pago de Stripe (Payment Link) para la señal. Vacío mientras no se cree.
 const PAGO_SENAL='';
@@ -11,9 +11,9 @@ const MAT={blanco:['Blanco',1,'#f7f7f5'],gris:['Gris',1,'#8d9196'],madera:['Acab
 const FILL={edificio:.18,conjunto:.12,pieza:.25,archivo:.22};
 // Modelado y preparación, precio fijo en € según lo que envían y el tipo
 const MOD={stl:{piso:10,casa:15,bloque:20,conjunto:25,pieza:10,archivo:5},
- modelo:{piso:40,casa:60,bloque:90,conjunto:100,pieza:40,archivo:30},
- planos:{piso:100,casa:150,bloque:250,conjunto:300,pieza:90,archivo:90},
- idea:{piso:130,casa:200,bloque:330,conjunto:400,pieza:120,archivo:120}};
+ modelo:{piso:20,casa:30,bloque:45,conjunto:50,pieza:20,archivo:15},
+ planos:{piso:50,casa:80,bloque:130,conjunto:160,pieza:50,archivo:50},
+ idea:{piso:80,casa:120,bloque:200,conjunto:240,pieza:70,archivo:70}};
 const NEED={stl:['El archivo STL, 3MF u OBJ en milímetros y a la escala final, o a escala real indicando la escala.','Una imagen o render de referencia.'],
  modelo:['El modelo 3D en su formato original (SKP, IFC, RVT, 3DM…).','Indicaciones de qué elementos se imprimen y cuáles se quitan (mobiliario, vegetación…).','Una imagen o render de referencia.'],
  planos:['Plantas, alzados y secciones en DWG o DXF (o PDF acotado).','Alturas de cada planta y de cumbrera.','Para terreno: topografía o curvas de nivel.','Fotos o render de referencia.'],
